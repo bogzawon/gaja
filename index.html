@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>조회 시스템</title>
+
+<style>
+
+
+body{
+    margin:0;
+    background:#f3f3f3;
+    font-family:sans-serif;
+}
+
+.wrap{
+    max-width:430px;
+    margin:auto;
+    background:white;
+    min-height:100vh;
+}
+
+.tttop{
+    background:ffffff;
+    padding:20px;
+}
+
+.ttop{
+    background:ffffff;
+    color:black;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.top{
+    background:#ffffff;
+    color:black;
+    padding:6px 10px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.form{
+    padding:20px;
+}
+
+input{
+    width:100%;
+    box-sizing:border-box;
+    margin-bottom:15px;
+    padding:14px;
+    font-size:16px;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#2f6fd6;
+    color:white;
+    font-weight:bold;
+}
+
+.result{
+    display:none;
+    padding:20px;
+}
+
+.big{
+    font-size:18px;
+    font-weight:bold;
+    text-align:center;
+    line-height:1.5;
+}
+
+.red{
+    color:red;
+}
+
+.copy{
+    margin-top:15px;
+    width:130px;
+    height:30px;
+    border:none;
+    background:#eceff4;
+    color:#2f6fd6;
+    border-radius:10px;
+    font-size:10px;
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:30px;
+    padding:0;
+    margin-bottom:20px;
+}
+
+.fix{
+    margin-top:20px;
+    width:60px;
+    height:40px;
+
+    background:#2f6fd6;
+    color:#ffffff;
+    font-size:15px;
+    display:block;
+    margin-left:auto;
+    line-height:30px;
+    padding:0;
+
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:0px;
+}
+
+td{
+    border:1px solid #ddd;
+    padding:16px;
+    font-size:10px;
+    line-height:1.5;
+}
+
+.left{
+    width:30%;
+    background:#f7f7f7;
+    font-size:11px;
+    text-align:right;
+    padding-right:10px;
+}
+
+table td:not(.left){
+    text-align:left;
+}
+
+.kukmin{
+    background:ffffff;
+    font-size:11px;
+    padding-top:10px;
+}
+
+.line{
+    border-bottom:1px solid #999;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+.lline{
+    border-bottom:2px solid #111;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+.llline{
+    border-bottom:2px solid #111;
+}
+
+.yuhyo{
+    background:ffffff;
+    font-size:11px;
+    padding-top:10px;
+}
+
+.balgeb{
+    background:ffffff;
+    font-size:11px;
+    padding-top:10px;
+}
+
+.footer{
+    margin-top:10px;
+    background:#efefef;
+    padding:20px;
+    font-size:10px;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<div class="tttop">
+    
+</div>
+
+<div class="ttop">
+
+<img src="top.png" width="100%" style="display:block;">
+
+</div>
+
+<div class="top">
+
+개인통관고유부호 <span style="color:#2f6fd6;">발급내역 조회</span>
+
+</div>
+
+<div class="form" id="formPage">
+
+<input type="text" id="name" placeholder="이름 입력 (홍길동)">
+<input type="text" id="birth" placeholder="주민등록번호 입력 (000101-3******)">
+<input type="text" id="address" placeholder="주소 입력 ((12345) 서울광역시 ??구 뭐시기뭐시기)">
+<input type="text" id="nation" placeholder="국적 입력 (KR(한국))">
+<input type="text" id="phone" placeholder="전화번호 입력 (010-1234-5678)">
+<input type="text" id="email" placeholder="이메일 입력 (asdf@gmail.com)">
+<input type="text" id="mobile" placeholder="휴대전화번호 입력 (010-1234-****)">
+<input type="text" id="status" placeholder="사용 여부 입력 (사용)">
+<input type="text" id="startDate" placeholder="유효기간 시작일 입력 (2026-01-01)">
+<input type="text" id="endDate" placeholder="유효기간 만료일 입력 (2027-01-01)">
+
+<button onclick="showResult()">적용하기</button>
+
+</div>
+
+<div class="result" id="resultPage">
+
+<div class="big">
+<span id="resultName"></span> 님의 개인통관고유부호는<br>
+<span class="red" id="resultCode"></span> 입니다.
+</div>
+
+<button class="copy"
+onclick="alert('복사되었습니다')">
+개인통관고유부호 복사
+</button>
+
+<div class="llline"></div>
+<table>
+
+<tr>
+    <td class="left">이름</td>
+    <td id="tableName"></td>
+</tr>
+
+
+<tr>
+<td class="left">주민등록번호</td>
+<td id="tableBirth"></td>
+</tr>
+
+<tr>
+<td class="left">주소</td>
+<td id="tableAddress"></td>
+</tr>
+
+<tr>
+<td class="left">국적</td>
+<td id="tableNation"></td>
+</tr>
+
+<tr>
+<td class="left">전화번호</td>
+<td id="tablePhone"></td>
+</tr>
+
+<tr>
+<td class="left">이메일</td>
+<td id="tableMobile"></td>
+</tr>
+
+<tr>
+<td class="left">휴대전화번호</td>
+<td id="tableEmail"></td>
+</tr>
+
+<tr>
+<td class="left">사용여부</td>
+<td id="tableStatus"></td>
+</tr>
+
+<tr>
+<td class="left">유효기간 시작일자</td>
+<td id="tableStart"></td>
+</tr>
+
+<tr>
+<td class="left">유효기간 만료일자</td>
+<td id="tableEnd"></td>
+</tr>
+
+</table>
+
+<div class="kukmin">
+* 국민비서 알림서비스를 신청하면 해외직구 물품 통관내역을 알림받을 수 있습니다.
+</div>
+
+<div class="line">
+
+</div>
+
+<div class="yuhyo">
+※ 유효기간 안내사항<br>
+ㅇ 신규 발급 : 신규발급일로부터 1년, 정보 변경 : 변경일로부터 1년, 갱신 : 기존 유효기간 만료일로부터 1년, 재발급 : 재발급일로부터 1년<br>
+ㅇ 갱신은 유효기간 만료일 전후 30일 이내만 가능하며, 정보·부호 변경 시에도 유효기간이 재설정됩니다.<br>
+ㅇ 유효기간 만료 30일 후 부호는 자동으로 해지(미사용) 처리됩니다
+</div>
+
+<div class="line">
+
+</div>
+
+<div class="balgeb">
+* 발급 정보(이름, 주소, 전화번호 등)가 주문 정보와 일치하지 않으면 통관이 진행되지 않을 수 있으니 정확한 정보를 기재하여 주시기 바랍니다.<br>
+Customs clearance may be delayed or rejected if the personal information(Name, Address, Phone number, etc.) does not precisely match the order details.
+Please ensure all information is accurate.
+<br>
+<br>☑️(선택사항)개인통관고유부호의 갱신 시기 도래 또는 도용 확인되어 정지된 경우 등 본인의 개인통관고유부호와 관련된 내용의 알림을 받는 것에 동의합니다.
+</div>
+
+<div class="lline">
+
+</div>
+
+<button class="fix"
+onclick="alert('달그닥달그닥')">
+수정
+</button>
+
+<div class="footer">
+(35208) 대전광역시 서구 청사로 189번지 정부대전청사 1동<br>
+
+<br><span style="color:#2f6fd6;">전자통관 기술지원상담센터 ☎ 1544-1285</span>
+<br>(평일) 09:00 ~ 18:00<br>
+
+<br>Copyright©Korea Customs Service. All Rights Reserved.
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showResult(){
+
+let name = document.getElementById("name").value;
+let birth = document.getElementById("birth").value;
+let address = document.getElementById("address").value;
+let nation = document.getElementById("nation").value;
+let phone = document.getElementById("phone").value;
+let mobile = document.getElementById("email").value;
+let email = document.getElementById("mobile").value;
+let status = document.getElementById("status").value;
+let startDate = document.getElementById("startDate").value;
+let endDate = document.getElementById("endDate").value;
+
+document.getElementById("formPage").style.display = "none";
+document.getElementById("resultPage").style.display = "block";
+
+document.getElementById("resultName").innerText = name;
+
+document.getElementById("resultCode").innerText =
+"P" + Math.floor(Math.random()*1000000000000);
+
+document.getElementById("tableName").innerText = name;
+document.getElementById("tableBirth").innerText = birth;
+document.getElementById("tableAddress").innerText = address;
+document.getElementById("tableNation").innerText = nation;
+document.getElementById("tablePhone").innerText = phone;
+document.getElementById("tableEmail").innerText = email;
+document.getElementById("tableMobile").innerText = mobile;
+document.getElementById("tableStatus").innerText = status;
+document.getElementById("tableStart").innerText = startDate;
+document.getElementById("tableEnd").innerText = endDate;
+
+}
+
+</script>
+
+</body>
+</html>
